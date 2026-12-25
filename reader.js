@@ -695,7 +695,6 @@ function mount(k){
   lastPercent=-1;
   progress.place.textContent=name(ch);
   progress.title.textContent=short(ch);
-  document.title=short(k)+' · '+book.title;
   reader.setAttribute('aria-label',name(ch)+'正文');
   drawNav();drawText();syncFavorites();
   reader.scrollTop=0;

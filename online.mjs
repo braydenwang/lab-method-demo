@@ -331,7 +331,8 @@ async function openReader(cached){
   field.value='';
   document.body.classList.remove('locked');
   document.body.innerHTML=data.shell;
-  document.title=data.book.title;
+  // Keep the site name consistent with the gate, including a cached book shell.
+  document.querySelector('#top .brand span').textContent=document.title;
   api.backgrounds().catch(()=>{});
   const script=document.createElement('script');
   script.src=url('./reader.js');
