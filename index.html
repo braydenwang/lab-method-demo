@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' blob: data:; font-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
+<title>手册阅读室</title>
+<link rel="icon" href="./book.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./online.mjs"></script>
+<style>
+body.locked{overflow:auto;background:#f5f8fe;color:#18315b;display:grid;place-items:center;padding:24px 16px;container-type:normal}
+#gate{width:min(100%,430px);background:#fff;border-radius:14px;border:1px solid #dfe7f7;padding:clamp(23px,6vw,40px);box-shadow:0 12px 40px #13335e09}
+#gate header{display:flex;align-items:center;gap:13px;border-bottom:2px solid #2658b5;margin-bottom:26px;padding-bottom:20px}
+#gate h1{font:700 26px/1.4 "Times New Roman","SimSun",serif;color:#15397c;margin:0;letter-spacing:.04em}
+#gate label{display:block;font-weight:600;margin-bottom:8px}
+#access,#gate button{box-sizing:border-box;width:100%;min-height:48px;font-size:16px;border-radius:7px}
+#gate .remember{display:flex;gap:9px;align-items:center;cursor:pointer;margin:14px 0 0;min-height:32px;font-weight:400}
+#remember{width:18px;height:18px;margin:0;accent-color:var(--primary)}
+#access{background:#fff;border:1px solid #afbfdb;padding:0 12px}
+#gate input:focus{outline:2px solid #315ab7;outline-offset:2px}
+#gate button{background:#2053b4;color:white;font-weight:600;padding:10px 0}
+#gate button:hover{background:#123e94}
+#gate p{font-size:14px;line-height:1.7;margin:10px 0 20px;color:#586d8c}
+#gate #notice{margin:12px 0 0}
+#notice:empty{display:none}
+#gate #notice.error{color:#a52530}
+</style>
+</head>
+<body class="locked">
+<main id="gate">
+<header><img src="./book.svg" alt="" width="36" height="36"><h1>手册阅读室</h1></header>
+<form autocomplete="off" hidden>
+<label for="access">阅读密码</label>
+<input id="access" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="1024" placeholder="请输入阅读密码" aria-describedby="notice" required>
+<label class="remember"><input id="remember" type="checkbox" checked aria-describedby="rememberHint">在此浏览器记住密码</label>
+<p id="rememberHint">下次自动打开。使用公用设备时请取消勾选。</p>
+<button type="submit">打开手册</button>
+</form>
+<div id="notice" role="status" aria-live="polite"></div>
+<noscript>请开启 JavaScript 后再打开手册。</noscript>
+</main>
+</body>
+</html>
