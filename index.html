@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' blob: data:; font-src 'self' blob: data:; style-src 'self' 'unsafe-inline'">
-<title>手册阅读室</title>
+<title>实验室常用研究方法</title>
 <link rel="icon" href="./book.svg">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./online.mjs"></script>
@@ -14,7 +14,7 @@
 body.locked{overflow:auto;background:#f5f8fe;color:#18315b;display:grid;place-items:center;padding:24px 16px;container-type:normal}
 #gate{width:min(100%,430px);background:#fff;border-radius:14px;border:1px solid #dfe7f7;padding:clamp(23px,6vw,40px);box-shadow:0 12px 40px #13335e09}
 #gate header{display:flex;align-items:center;gap:13px;border-bottom:2px solid #2658b5;margin-bottom:26px;padding-bottom:20px}
-#gate h1{font:700 26px/1.4 "Times New Roman","SimSun",serif;color:#15397c;margin:0;letter-spacing:.04em}
+#gate h1{font:700 clamp(18px,10vw - 12px,26px)/1.4 "Times New Roman","SimSun",serif;color:#15397c;margin:0;letter-spacing:.04em}
 #gate label{display:block;font-weight:600;margin-bottom:8px}
 #access,#gate button{box-sizing:border-box;width:100%;min-height:48px;font-size:16px;border-radius:7px}
 #gate .remember{display:flex;gap:9px;align-items:center;cursor:pointer;margin:14px 0 0;min-height:32px;font-weight:400}
@@ -31,7 +31,7 @@ body.locked{overflow:auto;background:#f5f8fe;color:#18315b;display:grid;place-it
 </head>
 <body class="locked">
 <main id="gate">
-<header><img src="./book.svg" alt="" width="36" height="36"><h1>手册阅读室</h1></header>
+<header><img src="./book.svg" alt="" width="36" height="36"><h1>实验室常用研究方法</h1></header>
 <form autocomplete="off" hidden>
 <label for="access">阅读密码</label>
 <input id="access" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="1024" placeholder="请输入阅读密码" aria-describedby="notice" required>
