@@ -367,8 +367,25 @@ form.addEventListener('submit',event=>{
   if(!submit.disabled)unlock();
 });
 async function start(){
+  // A cached HTTP link must reach the secure origin before any key is read.
+  if(location.protocol==='http:'&&!window.isSecureContext){
+    if(location.hostname==='www.researchmethod.zenhlab.me'){
+      const secure=new URL(location.href);
+      secure.protocol='https:';
+      notice.textContent='正在切换到 HTTPS 安全连接…';
+      location.replace(secure.href);
+    }else{
+      notice.textContent='当前是 HTTP 连接。请通过 HTTPS 打开网页后再输入密码。';
+    }
+    return;
+  }
+  if(!window.isSecureContext){
+    notice.textContent='当前窗口不是安全环境，请在浏览器中直接打开本网站的 HTTPS 地址。';
+    return;
+  }
   if(!window.crypto?.subtle||!window.DecompressionStream){
-    notice.textContent='请使用新版浏览器通过 HTTPS 或本机服务访问。';
+    const missing=!window.crypto?.subtle?'解密':'解压';
+    notice.textContent='当前浏览器不支持资料'+missing+'，请用新版 Chrome、Edge 或 Safari 打开。';
     return;
   }
   const saved=await stored('get').catch(()=>null);
